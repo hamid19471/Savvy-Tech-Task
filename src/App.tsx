@@ -1,9 +1,7 @@
+import { RouterProvider } from "react-router";
+import routes from "./routes";
 function App() {
-  return (
-    <div>
-      <h1>Hello World</h1>
-    </div>
-  );
+  return <RouterProvider router={routes} />;
 }
 
 export default App;
