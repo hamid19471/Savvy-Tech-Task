@@ -9,4 +9,5 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> &
     size?: SizeType;
     fullWidth?: boolean;
     label?: string;
+    error?: string;
   };

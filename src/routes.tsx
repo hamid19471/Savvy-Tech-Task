@@ -1,8 +1,8 @@
-import { LoginPage } from "./pages/login";
 import { createBrowserRouter, Navigate } from "react-router";
 import { DashboardPage } from "./pages/dashboard";
 import { useAuth } from "./context/auth.context";
 import type { JSX } from "react";
+import { LoginPage } from "./pages/login/login";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user } = useAuth();
