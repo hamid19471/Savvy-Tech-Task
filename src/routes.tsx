@@ -1,6 +1,13 @@
 import { LoginPage } from "./pages/login";
 import { createBrowserRouter, Navigate } from "react-router";
 import { DashboardPage } from "./pages/dashboard";
+import { useAuth } from "./context/auth.context";
+import type { JSX } from "react";
+
+const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
+  const { user } = useAuth();
+  return user ? children : <Navigate to="/login" />;
+};
 
 const routes = createBrowserRouter([
   {
@@ -13,7 +20,11 @@ const routes = createBrowserRouter([
   },
   {
     path: "/dashboard",
-    element: <DashboardPage />,
+    element: (
+      <ProtectedRoute>
+        <DashboardPage />
+      </ProtectedRoute>
+    ),
   },
 ]);
 export default routes;
