@@ -7,8 +7,9 @@ import { loginValidate } from "./login.validate";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../context/auth.context";
+import { useEffect } from "react";
 export const LoginPage = () => {
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
   const {
     register,
@@ -17,6 +18,12 @@ export const LoginPage = () => {
   } = useForm<LoginValidateType>({
     resolver: zodResolver(loginValidate),
   });
+
+  useEffect(() => {
+    if (user) {
+      navigate("/dashboard", { replace: true });
+    }
+  }, [user]);
 
   const onSubmit = (data: LoginValidateType) => {
     const isLogedIn = login(data.username, data.password);
